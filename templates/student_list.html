@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Students | Student Record Management System{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+        <p class="page-eyebrow mb-2">Student management</p>
+        <h1 class="h2 mb-2">Student Records</h1>
+        <p class="text-muted mb-0">View, search, and manage your student information.</p>
+    </div>
+    <a class="btn btn-primary px-4" href="{% url 'add_student' %}">Add Student</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-4">
+        <article class="dashboard-card metric-card h-100">
+            <p class="metric-label mb-2">Total students</p>
+            <p class="metric-value mb-1">{{ total_students }}</p>
+            <p class="metric-caption mb-0">Records in your student register</p>
+        </article>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <article class="dashboard-card metric-card h-100">
+            <p class="metric-label mb-2">Average marks</p>
+            <p class="metric-value mb-1">{{ average_marks|default_if_none:"0"|floatformat:1 }}<span class="metric-unit"> / 100</span></p>
+            <p class="metric-caption mb-0">Across all student records</p>
+        </article>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <article class="dashboard-card metric-card h-100">
+            <p class="metric-label mb-2">Departments</p>
+            <p class="metric-value mb-1">{{ department_count }}</p>
+            <p class="metric-caption mb-0">Represented in the register</p>
+        </article>
+    </div>
+</div>
+
+<section class="dashboard-card search-card mb-4" aria-label="Search student records">
+    <form method="get" class="row g-3 align-items-end" role="search">
+        <div class="col-md-6 col-xl-4">
+            <label class="form-label" for="student-search">Name or roll number</label>
+            <input
+                class="form-control"
+                type="search"
+                id="student-search"
+                name="q"
+                value="{{ q }}"
+                placeholder="Search by name or roll number"
+            >
+        </div>
+        <div class="col-md-6 col-xl-2">
+            <label class="form-label" for="{{ filter_form.department.id_for_label }}">Department</label>
+            {{ filter_form.department }}
+            {% for error in filter_form.department.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="col-md-6 col-xl-2">
+            <label class="form-label" for="{{ filter_form.gender.id_for_label }}">Gender</label>
+            {{ filter_form.gender }}
+            {% for error in filter_form.gender.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="col-md-6 col-xl-2">
+            <label class="form-label" for="{{ filter_form.min_marks.id_for_label }}">Minimum marks</label>
+            {{ filter_form.min_marks }}
+            {% for error in filter_form.min_marks.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="col-md-6 col-xl-2">
+            <label class="form-label" for="{{ filter_form.max_marks.id_for_label }}">Maximum marks</label>
+            {{ filter_form.max_marks }}
+            {% for error in filter_form.max_marks.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="col-12 d-flex flex-wrap gap-2">
+            <button class="btn btn-primary px-4" type="submit">Apply filters</button>
+            {% if is_filtered %}
+                <a class="btn btn-outline-secondary" href="{% url 'student_list' %}">Clear</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+
+<section class="dashboard-card table-card">
+    <div class="table-heading d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="h5 mb-1">All students</h2>
+            <p class="text-muted small mb-0">
+                {{ matching_students }} result{{ matching_students|pluralize }}
+                {% if is_filtered %}&middot; filtered results{% endif %}
+            </p>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 student-table">
+            <thead>
+                <tr>
+                    <th scope="col">Roll Number</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Age</th>
+                    <th scope="col">Gender</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Marks</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                    <tr>
+                        <td><span class="roll-number">{{ student.roll_number }}</span></td>
+                        <td class="fw-semibold">{{ student.student_name }}</td>
+                        <td>{{ student.age }}</td>
+                        <td>{{ student.gender }}</td>
+                        <td>{{ student.department }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.phone }}</td>
+                        <td>{{ student.marks }}</td>
+                        <td class="text-nowrap">
+                            <a
+                                class="btn btn-sm btn-outline-primary"
+                                href="{% url 'edit_student' student.id %}"
+                            >Edit</a>
+                            <form
+                                method="post"
+                                action="{% url 'delete_student' student.id %}"
+                                class="d-inline"
+                            >
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-5">
+                            <div class="empty-state">
+                                <strong>{% if is_filtered %}No matching students{% else %}No students yet{% endif %}</strong>
+                                <p class="mb-0 mt-1">
+                                    {% if is_filtered %}
+                                        Try adjusting your search or filters.
+                                    {% else %}
+                                        Add a student to start building your records.
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

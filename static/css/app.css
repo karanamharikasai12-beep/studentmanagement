@@ -1,0 +1,211 @@
+:root {
+    --ink: #172b45;
+    --muted: #64748b;
+    --brand: #176b68;
+    --brand-dark: #125653;
+    --canvas: #f3f6fa;
+    --line: #e5ebf2;
+    --surface: #ffffff;
+}
+
+body.app-body {
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(23, 107, 104, 0.08), transparent 30rem),
+        var(--canvas);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.site-navbar {
+    background-color: #14283f;
+    box-shadow: 0 2px 12px rgba(20, 40, 63, 0.12);
+}
+
+.site-navbar .navbar-brand {
+    letter-spacing: -0.02em;
+}
+
+.site-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus {
+    color: #ffffff;
+}
+
+.app-main {
+    width: min(100% - 1.5rem, 1200px);
+    padding-top: 2.25rem !important;
+    padding-bottom: 2.5rem !important;
+}
+
+.page-header {
+    margin-bottom: 1.75rem;
+}
+
+.page-header h1 {
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+.page-eyebrow {
+    color: var(--brand);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.dashboard-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: var(--surface);
+    box-shadow: 0 8px 26px rgba(27, 47, 70, 0.045);
+}
+
+.search-card {
+    padding: 1rem;
+}
+
+.metric-card {
+    padding: 1.15rem 1.25rem;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+.metric-value {
+    color: var(--ink);
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+}
+
+.metric-unit,
+.metric-caption {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.table-heading {
+    padding: 1.2rem 1.35rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.table-heading h2 {
+    color: var(--ink);
+    font-weight: 650;
+}
+
+.student-table {
+    min-width: 860px;
+    --bs-table-hover-bg: #f5f9fa;
+}
+
+.student-table thead th {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.student-table tbody td {
+    padding: 0.9rem 1rem;
+    border-color: #edf1f5;
+    color: #334155;
+    vertical-align: middle;
+}
+
+.roll-number {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.4rem;
+    background: #eef5f5;
+    color: var(--brand-dark);
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.empty-state {
+    padding: 1.25rem 0;
+    color: var(--muted);
+}
+
+.empty-state strong {
+    color: var(--ink);
+}
+
+.form-card {
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.form-label {
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    min-height: 2.8rem;
+    border-color: #d7e0e9;
+    border-radius: 0.6rem;
+    color: var(--ink);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #65a6a1;
+    box-shadow: 0 0 0 0.22rem rgba(23, 107, 104, 0.13);
+}
+
+.btn {
+    border-radius: 0.6rem;
+    font-weight: 600;
+}
+
+.btn-primary {
+    border-color: var(--brand);
+    background-color: var(--brand);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    border-color: var(--brand-dark);
+    background-color: var(--brand-dark);
+}
+
+.site-footer {
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--muted);
+}
+
+@media (max-width: 575.98px) {
+    .app-main {
+        width: min(100% - 1rem, 1200px);
+        padding-top: 1.5rem !important;
+    }
+
+    .search-card {
+        padding: 0.85rem;
+    }
+
+    .table-heading {
+        padding: 1rem;
+    }
+}
